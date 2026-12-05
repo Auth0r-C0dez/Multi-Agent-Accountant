@@ -1,22 +1,77 @@
+/* ============================================================
+   Design tokens — "Aurora Terminal"
+   A deep-space glass theme with a cyan→indigo→violet accent ramp.
+   ============================================================ */
 :root {
   color-scheme: dark;
-  --navy: #070f1d;
-  --navy-alt: #0c172b;
-  --panel: #111f38;
-  --panel-alt: #17294a;
-  --border: #233960;
-  --text: #eef3fb;
-  --muted: #93a9cc;
-  --blue: #4c8dff;
-  --blue-soft: rgba(76, 141, 255, 0.14);
-  --green: #3dd68c;
-  --green-soft: rgba(61, 214, 140, 0.14);
-  --red: #f26c7c;
-  --red-soft: rgba(242, 108, 124, 0.14);
-  --amber: #f0b44c;
-  --amber-soft: rgba(240, 180, 76, 0.14);
-  --radius: 12px;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  --font: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* ---- canvas ---- */
+  --bg-0: #04060e;
+  --bg-1: #060a16;
+  --bg-2: #0a1024;
+
+  /* ---- glass surfaces ---- */
+  --surface: rgba(15, 21, 42, 0.66);
+  --surface-strong: rgba(19, 27, 51, 0.88);
+  --surface-solid: #0e1428;
+  --surface-soft: rgba(255, 255, 255, 0.035);
+  --line: rgba(128, 150, 220, 0.13);
+  --line-strong: rgba(150, 172, 240, 0.28);
+
+  /* ---- type ---- */
+  --text: #eef2ff;
+  --text-2: #b6c2e2;
+  --muted: #7f8db4;
+
+  /* ---- accents ---- */
+  --indigo: #6366f1;
+  --cyan: #22d3ee;
+  --violet: #a855f7;
+  --pink: #f472b6;
+  --lime: #a3e635;
+  --mint: #2df5c5;
+  --amber: #ffb020;
+  --red: #ff4d6d;
+  --blue: #4cc9ff;
+  --green: var(--mint);
+
+  /* ---- gradients ---- */
+  --grad-brand: linear-gradient(120deg, #6366f1 0%, #22d3ee 58%, #2df5c5 100%);
+  --grad-violet: linear-gradient(120deg, #a855f7, #6366f1);
+  --grad-cool: linear-gradient(120deg, #22d3ee, #6366f1);
+  --grad-warm: linear-gradient(120deg, #ffb020, #f472b6);
+  --grad-danger: linear-gradient(120deg, #ff4d6d, #ff8a5b);
+  --grad-mint: linear-gradient(120deg, #2df5c5, #22d3ee);
+  --grad-surface: linear-gradient(160deg, rgba(99, 102, 241, 0.12), rgba(34, 211, 238, 0.05) 46%, transparent 72%);
+
+  /* ---- geometry ---- */
+  --radius-xl: 22px;
+  --radius: 16px;
+  --radius-sm: 11px;
+  --pill: 999px;
+
+  /* ---- shadows / glow ---- */
+  --shadow-lg: 0 34px 90px -46px rgba(2, 6, 20, 0.98);
+  --shadow-md: 0 18px 44px -26px rgba(2, 6, 20, 0.92);
+  --shadow-sm: 0 8px 22px -16px rgba(2, 6, 20, 0.9);
+  --glow-indigo: 0 0 44px -12px rgba(99, 102, 241, 0.6);
+  --glow-cyan: 0 0 44px -12px rgba(34, 211, 238, 0.55);
+  --glow-mint: 0 0 44px -14px rgba(45, 245, 197, 0.5);
+  --glow-red: 0 0 44px -14px rgba(255, 77, 109, 0.55);
+
+  /* ---- typography ---- */
+  --font: "Inter", "Inter var", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- legacy aliases (used by older markup) ---- */
+  --navy: var(--bg-0);
+  --navy-alt: var(--bg-1);
+  --panel: var(--surface-solid);
+  --panel-alt: #141d38;
+  --border: var(--line);
+  --text-1: var(--text);
 }

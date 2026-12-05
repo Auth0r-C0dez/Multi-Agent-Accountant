@@ -21,6 +21,7 @@ from app.api.routes import (
 )
 from app.config import STATIC_DIR
 from app.database.models import Base, engine
+from app.middleware.request_id import RequestIdMiddleware
 
 
 @asynccontextmanager
@@ -44,6 +45,26 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
 )
+# Echoes or mints an x-request-id on every response so SPA calls, simulator
+# callbacks and curl invocations can be correlated. Added last, therefore
+# outermost, so the header is present even on responses CORS never touches.
+app.add_middleware(RequestIdMiddleware)
+
+
+@app.middleware("http")
+async def static_assets_no_store(request: Request, call_next):
+    """Never cache the SPA shell.
+
+    StaticFiles answers with an ETag only, which lets browsers heuristically
+    reuse a stale ``js``/``css`` bundle after a source edit. That is fatal for
+    a dependency-free ES-module SPA: the module graph keeps the old exports and
+    the app silently fails to boot. Serving the shell as ``no-store`` makes
+    every reload pick up the files on disk.
+    """
+    response = await call_next(request)
+    if not request.url.path.startswith("/api"):
+        response.headers["Cache-Control"] = "no-store, must-revalidate"
+    return response
 
 
 @app.exception_handler(Exception)

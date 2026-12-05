@@ -17,7 +17,8 @@
   "faults_executed": 0,
   "initial_aum": 63111038.27,
   "final_aum": 61941490.49,
-  "runtime_seconds": 98.8506,
+  "stopped_early": false,
+  "runtime_seconds": 108.7139,
   "system_metrics": {
     "cumulative_return": -0.00733625016324202,
     "annualized_return": -0.0036748774437342924,

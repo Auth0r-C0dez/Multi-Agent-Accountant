@@ -20,10 +20,13 @@ export async function navigate(pageKey) {
   const page = PAGES[pageKey] || PAGES.dashboard;
   activePage = pageKey in PAGES ? pageKey : "dashboard";
   document.getElementById("page-title").textContent = page.title;
+  const crumb = document.getElementById("crumb-page");
+  if (crumb) crumb.textContent = page.title;
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.page === activePage);
   });
   const root = document.getElementById("view-root");
+  window.scrollTo({ top: 0, behavior: "smooth" });
   await page.render(root);
 }
 

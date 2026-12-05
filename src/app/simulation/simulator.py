@@ -1019,8 +1019,15 @@ def run_simulation_eval(
     resume_from_simulation_id: str | None = None,
     instruction_snapshot: FrozenInstructionSnapshot | None = None,
     export_results: bool = True,
+    should_stop: Callable[[], bool] | None = None,
 ) -> dict[str, Any]:
-    """Run (or resume) a full seeded simulation and compute baselines + statistical tests."""
+    """Run (or resume) a full seeded simulation and compute baselines + statistical tests.
+
+    ``should_stop`` is a cooperative cancellation hook polled by the day loop.
+    It is honoured on the single-process path only (see ``app.simulation.control``);
+    a ``ProcessPoolExecutor`` shard cannot unpickle a closure, so sharded runs
+    always run to their requested end day.
+    """
     t0 = time.perf_counter()
     target_db = db_url or DATABASE_URL
     sim_id = resume_from_simulation_id or simulation_id or f"sim-s{seed}-c{clients}-d{days}"
@@ -1056,9 +1063,22 @@ def run_simulation_eval(
             prior_totals = {}
             checkpoint_states = {}
             run_uid = f"{sim_id}-{uuid4().hex[:8]}"
+            # A fresh run must not inherit the previous run's observable output
+            # for the same id (ids are derived from seed/clients/days, so a
+            # re-run is common). Stale day events would make /status and the SSE
+            # stream report a committed day this run never reached, and stale
+            # metrics would be double-counted by analytics, which query by
+            # simulation_id. Resume keeps them: that is what makes the resumed
+            # run pick up where it left off.
             if run_row is not None:
                 session.delete(run_row)
-                session.commit()
+            session.query(SimulationEventRow).filter_by(simulation_id=sim_id).delete(
+                synchronize_session=False
+            )
+            session.query(ClientMetricRow).filter_by(simulation_id=sim_id).delete(
+                synchronize_session=False
+            )
+            session.commit()
             now_utc = datetime.now(timezone.utc)
             session.add(
                 SimulationRunRow(
@@ -1081,6 +1101,9 @@ def run_simulation_eval(
 
     end_day = stop_after_day if stop_after_day is not None else days
     shards = assign_shards(client_ids, workers)
+    # Cooperative cancellation is a Python closure; it cannot cross a process
+    # boundary, so only the in-process shard honours it.
+    shard_should_stop = should_stop if workers <= 1 else None
 
     if workers <= 1 or len(shards) <= 1:
         shard_outputs = {
@@ -1098,6 +1121,7 @@ def run_simulation_eval(
                 secret=HMAC_SECRET,
                 checkpoint_states={cid: checkpoint_states[cid] for cid in client_ids if cid in checkpoint_states},
                 instruction_snapshot=instruction_snapshot,
+                should_stop=shard_should_stop,
             )
         }
     else:
@@ -1136,6 +1160,9 @@ def run_simulation_eval(
         "faults_injected": int(prior_totals.get("faults_injected", 0)),
         "faults_blocked": int(prior_totals.get("faults_blocked", 0)),
         "faults_executed": int(prior_totals.get("faults_executed", 0)),
+        # A resumed run starts with a clean cancellation intent: only a stop
+        # requested *during this invocation* may mark the run as stopped early.
+        "stopped_early": False,
     }
     merged_checkpoints = {}
     merged_clients = {}
@@ -1145,6 +1172,7 @@ def run_simulation_eval(
         for k in ("orders", "executed", "rejected", "active_breaches", "passive_breaches", "faults_injected", "faults_blocked", "faults_executed"):
             merged_totals[k] += t[k]
         merged_totals["passive_cure_days"].extend(t["passive_cure_days"])
+        merged_totals["stopped_early"] = merged_totals["stopped_early"] or bool(t.get("stopped_early"))
         last_day = max(last_day, t["last_committed_day"])
         merged_checkpoints.update(out["checkpoints"])
         merged_clients.update(out["client_summaries"])
@@ -1185,7 +1213,11 @@ def run_simulation_eval(
         "clients": clients,
         "days": days,
         "last_committed_day": last_day,
-        "status": "PAUSED" if (stop_after_day is not None and last_day < days) else "COMPLETED",
+        "status": (
+            "PAUSED"
+            if (last_day < days and (stop_after_day is not None or merged_totals["stopped_early"]))
+            else "COMPLETED"
+        ),
         "orders": merged_totals["orders"],
         "executed": merged_totals["executed"],
         "rejected": merged_totals["rejected"],
@@ -1197,6 +1229,7 @@ def run_simulation_eval(
         "faults_executed": merged_totals["faults_executed"],
         "initial_aum": round(total_init, 2),
         "final_aum": round(final_aum, 2),
+        "stopped_early": bool(merged_totals["stopped_early"]),
         "runtime_seconds": round(elapsed, 4),
         "system_metrics": system_metrics,
         "baselines": baselines,
@@ -1204,6 +1237,10 @@ def run_simulation_eval(
 
     with Session(engine) as session:
         run_row = session.query(SimulationRunRow).filter_by(id=sim_id).one()
+        # An operator-imposed STOPPED must survive the computed PAUSED so that
+        # "Stop" and "Pause" stay distinguishable in /api/simulation/status.
+        if merged_totals["stopped_early"] and run_row.status == "STOPPED":
+            summary["status"] = "STOPPED"
         run_row.last_committed_day = last_day
         run_row.status = summary["status"]
         run_row.checkpoint_json = json.dumps({"run_uid": run_uid, "totals": merged_totals, "clients": merged_checkpoints})
