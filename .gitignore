@@ -3,8 +3,4 @@ __pycache__/
 .pytest_cache/
 .hypothesis/
 *.py[cod]
-yubi.db
-migration-test.db
-data/storage/audit.json
-data/generated_clients.json
 .env

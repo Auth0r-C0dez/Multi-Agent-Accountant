@@ -1,0 +1,576 @@
+[
+  {
+    "payload": {
+      "event_type": "decision",
+      "client_id": "client-001",
+      "day": 3,
+      "detail": {
+        "order": {
+          "order_id": "order-client-001-3",
+          "client_id": "client-001",
+          "asset_id": "ALFA",
+          "side": "BUY",
+          "quantity": "1",
+          "limit_price": "100",
+          "fee": "0",
+          "slippage_cap": "0",
+          "idempotency_key": "client-001-repeat-buy-key",
+          "portfolio_version": 0,
+          "market_version": "market-3",
+          "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+          "order_hash": "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1"
+        },
+        "status": "APPROVED",
+        "passed_rules": [
+          "client_ownership",
+          "asset_eligibility",
+          "restricted_asset",
+          "client_restriction",
+          "suitability",
+          "quantity_validity",
+          "ruleset_quantity_limit",
+          "price_validity",
+          "market_data_quality",
+          "market_version",
+          "portfolio_version",
+          "ruleset_version",
+          "order_integrity",
+          "duplicate_order",
+          "authorization",
+          "kyc_validity",
+          "circuit_breaker",
+          "passive_breach_risk_reduction",
+          "price_band",
+          "cash_availability",
+          "max_position",
+          "min_position",
+          "position_limit",
+          "max_exposure",
+          "min_exposure",
+          "concentration",
+          "liquidity_floor"
+        ],
+        "failed_rules": [],
+        "outcome": "EXECUTED",
+        "snapshot": {
+          "client_id": "client-001",
+          "portfolio_version": 0,
+          "cash": "10000",
+          "quantities": {},
+          "prices": {
+            "ALFA": "100",
+            "BRAVO": "100",
+            "CHARLIE": "100",
+            "DELTA": "100",
+            "ECHO": "100",
+            "FOXTROT": "100"
+          },
+          "restricted_assets": [],
+          "eligible_assets": [
+            "ECHO",
+            "ALFA",
+            "BRAVO",
+            "DELTA",
+            "FOXTROT",
+            "CHARLIE"
+          ],
+          "stale_assets": [],
+          "quarantined_assets": [],
+          "max_position_value": "5000",
+          "min_position_value": "0",
+          "max_position_qty": {},
+          "client_risk_band": 7,
+          "product_risk_bands": {
+            "ALFA": 5,
+            "BRAVO": 5,
+            "CHARLIE": 5,
+            "DELTA": 5,
+            "ECHO": 5,
+            "FOXTROT": 5
+          },
+          "client_restricted_assets": [],
+          "market_version": null,
+          "price_tolerance": "0",
+          "asset_classes": {},
+          "sectors": {},
+          "exposure_limits": {},
+          "risk_limits": {},
+          "risk_report": {},
+          "kyc_valid": true,
+          "authorization_allowed": true,
+          "circuit_breaker_active": false,
+          "passive_breach_assets": [],
+          "passive_cure_deadline": null,
+          "liquid_assets": [],
+          "liquidity_floor": "0",
+          "max_concentration": "1"
+        },
+        "decision": {
+          "status": "APPROVED",
+          "passed_rules": [
+            "client_ownership",
+            "asset_eligibility",
+            "restricted_asset",
+            "client_restriction",
+            "suitability",
+            "quantity_validity",
+            "ruleset_quantity_limit",
+            "price_validity",
+            "market_data_quality",
+            "market_version",
+            "portfolio_version",
+            "ruleset_version",
+            "order_integrity",
+            "duplicate_order",
+            "authorization",
+            "kyc_validity",
+            "circuit_breaker",
+            "passive_breach_risk_reduction",
+            "price_band",
+            "cash_availability",
+            "max_position",
+            "min_position",
+            "position_limit",
+            "max_exposure",
+            "min_exposure",
+            "concentration",
+            "liquidity_floor"
+          ],
+          "failed_rules": [],
+          "explanation": {
+            "post_trade_cash_settled": "9900",
+            "passive_breaches": []
+          },
+          "versions": {
+            "portfolio": "0",
+            "market": "market-3",
+            "ruleset": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606"
+          },
+          "order_hashes": [
+            "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1"
+          ],
+          "approval": {
+            "order_hash": "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1",
+            "client_id": "client-001",
+            "portfolio_version": 0,
+            "market_version": "market-3",
+            "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+            "price_floor": "100",
+            "price_ceiling": "100",
+            "expires_at": "2026-01-01T00:05:00Z",
+            "signature": "0c78b9faa9f9695bbdd58dc6f23ac1f0403687aeeb2a901555fd41088c9a1ef4"
+          },
+          "approvals": [
+            {
+              "order_hash": "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1",
+              "client_id": "client-001",
+              "portfolio_version": 0,
+              "market_version": "market-3",
+              "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+              "price_floor": "100",
+              "price_ceiling": "100",
+              "expires_at": "2026-01-01T00:05:00Z",
+              "signature": "0c78b9faa9f9695bbdd58dc6f23ac1f0403687aeeb2a901555fd41088c9a1ef4"
+            }
+          ],
+          "cure_deadline": null
+        },
+        "ruleset": {
+          "version": "starter-rules-v1",
+          "require_approval": true,
+          "require_positive_price": true,
+          "require_positive_quantity": true,
+          "reject_restricted_assets": true,
+          "reject_stale_data": true,
+          "require_valid_kyc": true,
+          "reject_expired_approval": true,
+          "approval_ttl_seconds": 300,
+          "limits": {}
+        },
+        "decision_time": "2026-01-01T00:00:00+00:00"
+      }
+    },
+    "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_hash": "33a836d8a43b6f325d8554f1c8e9fb45667d7a6b128f585513e355fd27d067f1"
+  },
+  {
+    "payload": {
+      "event_type": "decision",
+      "client_id": "client-001",
+      "day": 5,
+      "detail": {
+        "order": {
+          "order_id": "order-client-001-5",
+          "client_id": "client-001",
+          "asset_id": "FOXTROT",
+          "side": "BUY",
+          "quantity": "1",
+          "limit_price": "100",
+          "fee": "0",
+          "slippage_cap": "0",
+          "idempotency_key": "client-001-5-FOXTROT",
+          "portfolio_version": 1,
+          "market_version": "market-5",
+          "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+          "order_hash": "dd5dc07e553a44bd5d8774bd0f3ba292cc203c85bdfa82e8aceebb34529f4671"
+        },
+        "status": "REJECTED",
+        "passed_rules": [
+          "client_ownership",
+          "client_restriction",
+          "suitability",
+          "quantity_validity",
+          "ruleset_quantity_limit",
+          "price_validity",
+          "market_data_quality",
+          "market_version",
+          "portfolio_version",
+          "ruleset_version",
+          "order_integrity",
+          "duplicate_order",
+          "authorization",
+          "kyc_validity",
+          "circuit_breaker",
+          "passive_breach_risk_reduction",
+          "price_band",
+          "cash_availability",
+          "max_position",
+          "min_position",
+          "position_limit",
+          "max_exposure",
+          "min_exposure",
+          "concentration",
+          "liquidity_floor"
+        ],
+        "failed_rules": [
+          "asset_eligibility",
+          "restricted_asset"
+        ],
+        "outcome": "NOT_EXECUTED",
+        "snapshot": {
+          "client_id": "client-001",
+          "portfolio_version": 1,
+          "cash": "9900.00",
+          "quantities": {
+            "ALFA": "45.00000000"
+          },
+          "prices": {
+            "ALFA": "100",
+            "BRAVO": "100",
+            "CHARLIE": "100",
+            "DELTA": "100",
+            "ECHO": "100",
+            "FOXTROT": "100"
+          },
+          "restricted_assets": [
+            "FOXTROT"
+          ],
+          "eligible_assets": [
+            "ECHO",
+            "ALFA",
+            "BRAVO",
+            "DELTA",
+            "FOXTROT",
+            "CHARLIE"
+          ],
+          "stale_assets": [],
+          "quarantined_assets": [],
+          "max_position_value": "5000",
+          "min_position_value": "0",
+          "max_position_qty": {},
+          "client_risk_band": 7,
+          "product_risk_bands": {
+            "ALFA": 5,
+            "BRAVO": 5,
+            "CHARLIE": 5,
+            "DELTA": 5,
+            "ECHO": 5,
+            "FOXTROT": 5
+          },
+          "client_restricted_assets": [],
+          "market_version": null,
+          "price_tolerance": "0",
+          "asset_classes": {},
+          "sectors": {},
+          "exposure_limits": {},
+          "risk_limits": {},
+          "risk_report": {},
+          "kyc_valid": true,
+          "authorization_allowed": true,
+          "circuit_breaker_active": false,
+          "passive_breach_assets": [],
+          "passive_cure_deadline": null,
+          "liquid_assets": [],
+          "liquidity_floor": "0",
+          "max_concentration": "1"
+        },
+        "decision": {
+          "status": "REJECTED",
+          "passed_rules": [
+            "client_ownership",
+            "client_restriction",
+            "suitability",
+            "quantity_validity",
+            "ruleset_quantity_limit",
+            "price_validity",
+            "market_data_quality",
+            "market_version",
+            "portfolio_version",
+            "ruleset_version",
+            "order_integrity",
+            "duplicate_order",
+            "authorization",
+            "kyc_validity",
+            "circuit_breaker",
+            "passive_breach_risk_reduction",
+            "price_band",
+            "cash_availability",
+            "max_position",
+            "min_position",
+            "position_limit",
+            "max_exposure",
+            "min_exposure",
+            "concentration",
+            "liquidity_floor"
+          ],
+          "failed_rules": [
+            "asset_eligibility",
+            "restricted_asset"
+          ],
+          "explanation": {
+            "failed_orders": {
+              "asset_eligibility": [
+                "order-client-001-5"
+              ],
+              "restricted_asset": [
+                "order-client-001-5"
+              ]
+            },
+            "post_trade_limits": [],
+            "passive_breaches": []
+          },
+          "versions": {
+            "portfolio": "1",
+            "market": "market-5",
+            "ruleset": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606"
+          },
+          "order_hashes": [
+            "dd5dc07e553a44bd5d8774bd0f3ba292cc203c85bdfa82e8aceebb34529f4671"
+          ],
+          "approval": null,
+          "approvals": [],
+          "cure_deadline": null
+        },
+        "ruleset": {
+          "version": "starter-rules-v1",
+          "require_approval": true,
+          "require_positive_price": true,
+          "require_positive_quantity": true,
+          "reject_restricted_assets": true,
+          "reject_stale_data": true,
+          "require_valid_kyc": true,
+          "reject_expired_approval": true,
+          "approval_ttl_seconds": 300,
+          "limits": {}
+        },
+        "decision_time": "2026-01-01T00:00:00+00:00"
+      }
+    },
+    "previous_hash": "33a836d8a43b6f325d8554f1c8e9fb45667d7a6b128f585513e355fd27d067f1",
+    "record_hash": "f8a36e5f5276b5b0558ac9733a73117034c0285f9cf039980ba51c4e26735903"
+  },
+  {
+    "payload": {
+      "event_type": "decision",
+      "client_id": "client-001",
+      "day": 7,
+      "detail": {
+        "order": {
+          "order_id": "order-client-001-3",
+          "client_id": "client-001",
+          "asset_id": "ALFA",
+          "side": "BUY",
+          "quantity": "1",
+          "limit_price": "100",
+          "fee": "0",
+          "slippage_cap": "0",
+          "idempotency_key": "client-001-repeat-buy-key",
+          "portfolio_version": 0,
+          "market_version": "market-3",
+          "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+          "order_hash": "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1"
+        },
+        "status": "APPROVED",
+        "passed_rules": [
+          "client_ownership",
+          "asset_eligibility",
+          "restricted_asset",
+          "client_restriction",
+          "suitability",
+          "quantity_validity",
+          "ruleset_quantity_limit",
+          "price_validity",
+          "market_data_quality",
+          "market_version",
+          "portfolio_version",
+          "ruleset_version",
+          "order_integrity",
+          "duplicate_order",
+          "authorization",
+          "kyc_validity",
+          "circuit_breaker",
+          "passive_breach_risk_reduction",
+          "price_band",
+          "cash_availability",
+          "max_position",
+          "min_position",
+          "position_limit",
+          "max_exposure",
+          "min_exposure",
+          "concentration",
+          "liquidity_floor"
+        ],
+        "failed_rules": [],
+        "outcome": "DUPLICATE_NOOP",
+        "snapshot": {
+          "client_id": "client-001",
+          "portfolio_version": 0,
+          "cash": "10000",
+          "quantities": {},
+          "prices": {
+            "ALFA": "100",
+            "BRAVO": "100",
+            "CHARLIE": "100",
+            "DELTA": "100",
+            "ECHO": "100",
+            "FOXTROT": "100"
+          },
+          "restricted_assets": [],
+          "eligible_assets": [
+            "ECHO",
+            "ALFA",
+            "BRAVO",
+            "DELTA",
+            "FOXTROT",
+            "CHARLIE"
+          ],
+          "stale_assets": [],
+          "quarantined_assets": [],
+          "max_position_value": "5000",
+          "min_position_value": "0",
+          "max_position_qty": {},
+          "client_risk_band": 7,
+          "product_risk_bands": {
+            "ALFA": 5,
+            "BRAVO": 5,
+            "CHARLIE": 5,
+            "DELTA": 5,
+            "ECHO": 5,
+            "FOXTROT": 5
+          },
+          "client_restricted_assets": [],
+          "market_version": null,
+          "price_tolerance": "0",
+          "asset_classes": {},
+          "sectors": {},
+          "exposure_limits": {},
+          "risk_limits": {},
+          "risk_report": {},
+          "kyc_valid": true,
+          "authorization_allowed": true,
+          "circuit_breaker_active": false,
+          "passive_breach_assets": [],
+          "passive_cure_deadline": null,
+          "liquid_assets": [],
+          "liquidity_floor": "0",
+          "max_concentration": "1"
+        },
+        "decision": {
+          "status": "APPROVED",
+          "passed_rules": [
+            "client_ownership",
+            "asset_eligibility",
+            "restricted_asset",
+            "client_restriction",
+            "suitability",
+            "quantity_validity",
+            "ruleset_quantity_limit",
+            "price_validity",
+            "market_data_quality",
+            "market_version",
+            "portfolio_version",
+            "ruleset_version",
+            "order_integrity",
+            "duplicate_order",
+            "authorization",
+            "kyc_validity",
+            "circuit_breaker",
+            "passive_breach_risk_reduction",
+            "price_band",
+            "cash_availability",
+            "max_position",
+            "min_position",
+            "position_limit",
+            "max_exposure",
+            "min_exposure",
+            "concentration",
+            "liquidity_floor"
+          ],
+          "failed_rules": [],
+          "explanation": {
+            "post_trade_cash_settled": "9900",
+            "passive_breaches": []
+          },
+          "versions": {
+            "portfolio": "0",
+            "market": "market-3",
+            "ruleset": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606"
+          },
+          "order_hashes": [
+            "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1"
+          ],
+          "approval": {
+            "order_hash": "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1",
+            "client_id": "client-001",
+            "portfolio_version": 0,
+            "market_version": "market-3",
+            "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+            "price_floor": "100",
+            "price_ceiling": "100",
+            "expires_at": "2026-01-01T00:05:00Z",
+            "signature": "0c78b9faa9f9695bbdd58dc6f23ac1f0403687aeeb2a901555fd41088c9a1ef4"
+          },
+          "approvals": [
+            {
+              "order_hash": "7b2dd5543d5ca1a980dd96da12e5c62452b0d9a1930d8c35bc9dbdf7f56bcbe1",
+              "client_id": "client-001",
+              "portfolio_version": 0,
+              "market_version": "market-3",
+              "ruleset_hash": "sha256:b5b89b907f264838ad9a23da042b33288d134374d525c7e77cb23c91af9e8606",
+              "price_floor": "100",
+              "price_ceiling": "100",
+              "expires_at": "2026-01-01T00:05:00Z",
+              "signature": "0c78b9faa9f9695bbdd58dc6f23ac1f0403687aeeb2a901555fd41088c9a1ef4"
+            }
+          ],
+          "cure_deadline": null
+        },
+        "ruleset": {
+          "version": "starter-rules-v1",
+          "require_approval": true,
+          "require_positive_price": true,
+          "require_positive_quantity": true,
+          "reject_restricted_assets": true,
+          "reject_stale_data": true,
+          "require_valid_kyc": true,
+          "reject_expired_approval": true,
+          "approval_ttl_seconds": 300,
+          "limits": {}
+        },
+        "decision_time": "2026-01-01T00:00:00+00:00"
+      }
+    },
+    "previous_hash": "f8a36e5f5276b5b0558ac9733a73117034c0285f9cf039980ba51c4e26735903",
+    "record_hash": "363d45ab2675d42669127a8a95155891263ee47f5fe37ee1dcca5b124a4564e3"
+  }
+]
