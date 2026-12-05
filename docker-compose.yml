@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16.6
+    environment:
+      POSTGRES_DB: yubi
+      POSTGRES_USER: yubi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace-this-db-password}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yubi"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    env_file: .env.example
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}

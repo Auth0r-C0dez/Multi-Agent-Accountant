@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yubi Portfolio Manager</title>
+  <link rel="stylesheet" href="/css/variables.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-title">Yubi Portfolio</div>
+        <div class="brand-sub">Autonomous Control Plane</div>
+      </div>
+      <button class="nav-btn active" data-page="dashboard"><span>Overview</span></button>
+      <button class="nav-btn" data-page="clients"><span>Clients & Portfolios</span></button>
+      <button class="nav-btn" data-page="simulation"><span>Simulation</span></button>
+      <button class="nav-btn" data-page="trades"><span>Trades & Compliance</span></button>
+      <button class="nav-btn" data-page="agents"><span>Agents & Rules</span></button>
+      <button class="nav-btn" data-page="analytics"><span>Analytics & Settings</span></button>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="row">
+          <span class="topbar-title" id="page-title">Overview</span>
+          <span id="health-pill"><span class="badge info">Checking API…</span></span>
+        </div>
+        <button class="btn secondary" id="refresh-btn">Refresh</button>
+      </div>
+      <div id="view-root"></div>
+    </main>
+  </div>
+  <div class="toast-stack" id="toast-stack"></div>
+  <dialog class="confirm-modal" id="confirm-dialog">
+    <h3 id="confirm-title">Confirm Action</h3>
+    <p id="confirm-body"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:14px">
+      <button class="btn secondary" id="confirm-cancel">Cancel</button>
+      <button class="btn danger" id="confirm-ok">Confirm</button>
+    </div>
+  </dialog>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

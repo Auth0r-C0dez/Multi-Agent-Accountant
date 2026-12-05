@@ -1,0 +1,1 @@
+"""Yubi portfolio management application."""

@@ -1,0 +1,44 @@
+version: 1
+assets:
+  - {id: EQ01, type: equity, sector: technology, product_risk_band: 6, fee_bps: 1.0, adv: 18000000, spread_bps: 4.0, impact: 0.08, equity_beta: 1.20, rate_beta: -0.35, spread_beta: 0.10}
+  - {id: EQ02, type: equity, sector: healthcare, product_risk_band: 5, fee_bps: 1.2, adv: 14000000, spread_bps: 5.0, impact: 0.10, equity_beta: 0.82, rate_beta: -0.15, spread_beta: 0.05}
+  - {id: EQ03, type: equity, sector: financials, product_risk_band: 6, fee_bps: 1.1, adv: 12000000, spread_bps: 6.0, impact: 0.12, equity_beta: 1.12, rate_beta: 0.20, spread_beta: 0.32}
+  - {id: EQ04, type: equity, sector: consumer_staples, product_risk_band: 4, fee_bps: 1.0, adv: 16000000, spread_bps: 4.0, impact: 0.08, equity_beta: 0.62, rate_beta: -0.25, spread_beta: 0.02}
+  - {id: EQ05, type: equity, sector: energy, product_risk_band: 6, fee_bps: 1.5, adv: 9000000, spread_bps: 8.0, impact: 0.18, equity_beta: 1.18, rate_beta: 0.05, spread_beta: 0.15}
+  - {id: EQ06, type: equity, sector: industrials, product_risk_band: 5, fee_bps: 1.2, adv: 11000000, spread_bps: 6.0, impact: 0.12, equity_beta: 1.02, rate_beta: -0.10, spread_beta: 0.08}
+  - {id: EQ07, type: equity, sector: utilities, product_risk_band: 4, fee_bps: 1.0, adv: 10000000, spread_bps: 6.0, impact: 0.13, equity_beta: 0.55, rate_beta: -0.55, spread_beta: 0.04}
+  - {id: EQ08, type: equity, sector: materials, product_risk_band: 5, fee_bps: 1.4, adv: 8500000, spread_bps: 8.0, impact: 0.18, equity_beta: 1.05, rate_beta: -0.05, spread_beta: 0.22}
+  - {id: EQ09, type: equity, sector: communication, product_risk_band: 5, fee_bps: 1.2, adv: 9500000, spread_bps: 7.0, impact: 0.15, equity_beta: 1.08, rate_beta: -0.30, spread_beta: 0.06}
+  - {id: EQ10, type: equity, sector: consumer_discretionary, product_risk_band: 6, fee_bps: 1.3, adv: 10000000, spread_bps: 7.0, impact: 0.15, equity_beta: 1.20, rate_beta: -0.20, spread_beta: 0.08}
+  - {id: EQ11, type: equity, sector: real_estate, product_risk_band: 5, fee_bps: 1.5, adv: 7000000, spread_bps: 9.0, impact: 0.22, equity_beta: 0.95, rate_beta: -0.65, spread_beta: 0.20}
+  - {id: EQ12, type: equity, sector: biotechnology, product_risk_band: 7, fee_bps: 2.0, adv: 5000000, spread_bps: 12.0, impact: 0.30, equity_beta: 1.42, rate_beta: -0.10, spread_beta: 0.12}
+  - {id: GOV01, type: government_bond, product_risk_band: 1, fee_bps: 0.2, adv: 50000000, spread_bps: 1.0, impact: 0.02, duration: 0.8, convexity: 1.2, coupon: 0.035, yield: 0.035}
+  - {id: GOV02, type: government_bond, product_risk_band: 2, fee_bps: 0.3, adv: 42000000, spread_bps: 1.2, impact: 0.025, duration: 2.0, convexity: 5.0, coupon: 0.037, yield: 0.037}
+  - {id: GOV03, type: government_bond, product_risk_band: 2, fee_bps: 0.4, adv: 35000000, spread_bps: 1.5, impact: 0.03, duration: 4.2, convexity: 22.0, coupon: 0.040, yield: 0.040}
+  - {id: GOV04, type: government_bond, product_risk_band: 3, fee_bps: 0.5, adv: 28000000, spread_bps: 1.8, impact: 0.04, duration: 6.5, convexity: 50.0, coupon: 0.042, yield: 0.042}
+  - {id: GOV05, type: government_bond, product_risk_band: 3, fee_bps: 0.6, adv: 22000000, spread_bps: 2.2, impact: 0.05, duration: 9.0, convexity: 95.0, coupon: 0.044, yield: 0.044}
+  - {id: GOV06, type: government_bond, product_risk_band: 4, fee_bps: 0.8, adv: 16000000, spread_bps: 3.0, impact: 0.08, duration: 14.0, convexity: 210.0, coupon: 0.045, yield: 0.045}
+  - {id: CORP01, type: corporate_bond, product_risk_band: 3, fee_bps: 0.8, adv: 12000000, spread_bps: 5.0, impact: 0.10, duration: 2.0, convexity: 5.2, coupon: 0.050, yield: 0.052, credit_spread_beta: 0.80}
+  - {id: CORP02, type: corporate_bond, product_risk_band: 3, fee_bps: 0.9, adv: 10000000, spread_bps: 6.0, impact: 0.12, duration: 3.5, convexity: 15.0, coupon: 0.052, yield: 0.055, credit_spread_beta: 1.00}
+  - {id: CORP03, type: corporate_bond, product_risk_band: 4, fee_bps: 1.0, adv: 8500000, spread_bps: 7.0, impact: 0.15, duration: 5.0, convexity: 30.0, coupon: 0.055, yield: 0.060, credit_spread_beta: 1.20}
+  - {id: CORP04, type: corporate_bond, product_risk_band: 4, fee_bps: 1.2, adv: 7000000, spread_bps: 8.0, impact: 0.18, duration: 6.5, convexity: 48.0, coupon: 0.058, yield: 0.065, credit_spread_beta: 1.40}
+  - {id: CORP05, type: corporate_bond, product_risk_band: 5, fee_bps: 1.5, adv: 5000000, spread_bps: 11.0, impact: 0.25, duration: 4.0, convexity: 20.0, coupon: 0.070, yield: 0.082, credit_spread_beta: 2.00}
+  - {id: CORP06, type: corporate_bond, product_risk_band: 6, fee_bps: 2.0, adv: 3000000, spread_bps: 16.0, impact: 0.35, duration: 3.0, convexity: 11.0, coupon: 0.085, yield: 0.105, credit_spread_beta: 2.50}
+  - {id: MM01, type: money_market, product_risk_band: 1, fee_bps: 0.0, adv: 100000000, spread_bps: 0.1, impact: 0.0, yield: 0.040}
+  - {id: ETF01, type: etf, product_risk_band: 5, fee_bps: 0.5, adv: 30000000, spread_bps: 2.0, impact: 0.03, basket: {EQ01: 0.20, EQ02: 0.10, EQ03: 0.10, EQ04: 0.10, EQ05: 0.08, EQ06: 0.08, EQ07: 0.08, EQ08: 0.08, EQ09: 0.08, EQ10: 0.10}}
+  - {id: ETF02, type: etf, product_risk_band: 4, fee_bps: 0.6, adv: 18000000, spread_bps: 3.0, impact: 0.05, basket: {EQ02: 0.20, EQ04: 0.20, EQ06: 0.15, EQ07: 0.10, EQ08: 0.10, EQ09: 0.10, EQ10: 0.10, EQ11: 0.05}}
+  - {id: ETF03, type: etf, product_risk_band: 5, fee_bps: 0.7, adv: 15000000, spread_bps: 4.0, impact: 0.07, basket: {EQ01: 0.20, EQ02: 0.10, EQ03: 0.10, EQ05: 0.10, EQ06: 0.10, EQ08: 0.10, EQ09: 0.10, EQ10: 0.10, EQ12: 0.10}}
+  - {id: ETF04, type: etf, product_risk_band: 3, fee_bps: 0.5, adv: 22000000, spread_bps: 2.0, impact: 0.03, basket: {GOV01: 0.25, GOV02: 0.20, GOV03: 0.20, GOV04: 0.15, GOV05: 0.10, CORP01: 0.10}}
+  - {id: CASH, type: cash, product_risk_band: 1, fee_bps: 0.0, adv: 1000000000, spread_bps: 0.0, impact: 0.0}
+
+regimes:
+  names: [normal, bull, bear, high_vol, correction, crash, volatility_spike, liquidity_deterioration]
+  transition:
+    normal: {normal: 0.82, bull: 0.07, bear: 0.035, high_vol: 0.025, correction: 0.02, crash: 0.005, volatility_spike: 0.01, liquidity_deterioration: 0.01}
+    bull: {normal: 0.12, bull: 0.82, bear: 0.015, high_vol: 0.015, correction: 0.01, crash: 0.002, volatility_spike: 0.008, liquidity_deterioration: 0.008}
+    bear: {normal: 0.15, bull: 0.015, bear: 0.70, high_vol: 0.05, correction: 0.06, crash: 0.01, volatility_spike: 0.01, liquidity_deterioration: 0.005}
+    high_vol: {normal: 0.18, bull: 0.02, bear: 0.08, high_vol: 0.62, correction: 0.04, crash: 0.025, volatility_spike: 0.025, liquidity_deterioration: 0.01}
+    correction: {normal: 0.12, bull: 0.02, bear: 0.16, high_vol: 0.09, correction: 0.55, crash: 0.025, volatility_spike: 0.025, liquidity_deterioration: 0.01}
+    crash: {normal: 0.15, bull: 0.01, bear: 0.16, high_vol: 0.25, correction: 0.15, crash: 0.20, volatility_spike: 0.04, liquidity_deterioration: 0.04}
+    volatility_spike: {normal: 0.25, bull: 0.02, bear: 0.08, high_vol: 0.25, correction: 0.08, crash: 0.05, volatility_spike: 0.24, liquidity_deterioration: 0.03}
+    liquidity_deterioration: {normal: 0.20, bull: 0.02, bear: 0.08, high_vol: 0.12, correction: 0.05, crash: 0.03, volatility_spike: 0.04, liquidity_deterioration: 0.50}

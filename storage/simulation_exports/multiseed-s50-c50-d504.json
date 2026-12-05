@@ -1,0 +1,108 @@
+{
+  "simulation_id": "multiseed-s50-c50-d504",
+  "seed": 50,
+  "scenario": "default",
+  "clients": 50,
+  "days": 504,
+  "last_committed_day": 504,
+  "status": "COMPLETED",
+  "orders": 1040,
+  "executed": 798,
+  "rejected": 206,
+  "active_breaches": 0,
+  "passive_breaches": 151,
+  "passive_time_to_cure_avg_days": 3.0,
+  "faults_injected": 0,
+  "faults_blocked": 0,
+  "faults_executed": 0,
+  "initial_aum": 76363270.6,
+  "final_aum": 76805275.17,
+  "runtime_seconds": 254.5675,
+  "system_metrics": {
+    "cumulative_return": 0.006976847899611283,
+    "annualized_return": 0.003482360532367057,
+    "volatility": 0.006541470987511403,
+    "sharpe": 0.5346933033564805,
+    "sortino": 0.8114666156113435,
+    "calmar": 0.8541689540168695,
+    "max_drawdown": 0.004076898974132326,
+    "turnover": 0.10594981851835193,
+    "cost_drag": 5.981409601908802e-06,
+    "policy_band_adherence": 0.5158730158730159,
+    "sharpe_ci_95": [
+      -0.208504215515491,
+      1.5255133123067997
+    ],
+    "probabilistic_sharpe_ratio": 0.777988144213952
+  },
+  "baselines": {
+    "equal_weight_1_over_n": {
+      "cumulative_return": -0.1771889132527038,
+      "annualized_return": -0.09291065117746189,
+      "volatility": 0.08416886246385222,
+      "sharpe": -1.1161356047388569,
+      "sortino": -1.3786510949049753,
+      "calmar": -0.41393651191560965,
+      "max_drawdown": 0.22445628376074211,
+      "turnover": 0.7357829324442263,
+      "cost_drag": 0.00010236208153869845,
+      "policy_band_adherence": 1.0,
+      "sharpe_ci_95": [
+        -2.385804543987494,
+        0.1273923300590322
+      ],
+      "probabilistic_sharpe_ratio": 0.05116424259940769
+    },
+    "static_60_40": {
+      "cumulative_return": -0.3187974625454004,
+      "annualized_return": -0.17465005152081126,
+      "volatility": 0.12902084796317861,
+      "sharpe": -1.4222714407666202,
+      "sortino": -1.6670684207938387,
+      "calmar": -0.4845504472724309,
+      "max_drawdown": 0.3604372929669736,
+      "turnover": 0.7744216668671438,
+      "cost_drag": 0.00012474220601743703,
+      "policy_band_adherence": 1.0,
+      "sharpe_ci_95": [
+        -2.6423124000401796,
+        -0.23775671787392047
+      ],
+      "probabilistic_sharpe_ratio": 0.017622321961198055
+    },
+    "buy_and_hold": {
+      "cumulative_return": -0.28243533948628885,
+      "annualized_return": -0.15290811566057894,
+      "volatility": 0.10998067022540348,
+      "sharpe": -1.453174072148841,
+      "sortino": -1.7163796406743645,
+      "calmar": -0.47380650964150695,
+      "max_drawdown": 0.3227226991378248,
+      "turnover": 0.5,
+      "cost_drag": 8.080000000000001e-05,
+      "policy_band_adherence": 1.0,
+      "sharpe_ci_95": [
+        -2.624620085286283,
+        -0.26514605019814386
+      ],
+      "probabilistic_sharpe_ratio": 0.016505644696820636
+    },
+    "risk_parity": {
+      "cumulative_return": 0.03490908593926978,
+      "annualized_return": 0.017304814664351076,
+      "volatility": 0.023722668391035186,
+      "sharpe": 0.7349602651582178,
+      "sortino": 1.605123248863933,
+      "calmar": 1.0135866133453064,
+      "max_drawdown": 0.017072852419821483,
+      "turnover": 3.821880917406008,
+      "cost_drag": 0.000134050406938449,
+      "policy_band_adherence": 1.0,
+      "sharpe_ci_95": [
+        0.34937072715299666,
+        36.49899749255174
+      ],
+      "probabilistic_sharpe_ratio": 0.9094131567292758
+    }
+  }
+}
