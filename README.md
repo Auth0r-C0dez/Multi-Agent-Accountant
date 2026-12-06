@@ -74,16 +74,33 @@ Most portfolio demos stop at an optimizer and a chart. This one is built around 
 
 ```mermaid
 flowchart TD
-    PIT["PointInTimeView(t)<br/>prefix-only market data"] --> A1
-    A1["1 · Client Profiling<br/>risk score, policy, flags"] --> A2
-    A2["2 · Market Analysis<br/>regime, covariance, returns<br/>computed once per day"] --> A3
-    A3["3 · Portfolio Optimization<br/>CVXPY DPP + fallback chain<br/>trigger-gated"] --> A4
-    A4["4 · Independent Risk<br/>3x VaR, CVaR, stress, backtest"] --> A5
-    A5["5 · Pure Compliance<br/>sequential basket rules<br/>HMAC-SHA256 approvals"] --> A6
-    A6["6 · Trade Execution<br/>row lock, ledger, audit chain<br/>fills on the next bar"] --> A7
-    A7["7 · Monitoring<br/>drift, alerts, circuit breaker<br/>read-only"]
-    A7 -. rebalance trigger .-> A3
+    PIT["PointInTimeView - prefix-only market data"] --> A1
+    A1["Agent 1 - Client Profiling"] --> A2
+    A2["Agent 2 - Market Analysis, computed once per day"] --> A3
+    A3["Agent 3 - Portfolio Optimization, trigger-gated"] --> A4
+    A4["Agent 4 - Independent Risk"] --> A5
+    A5["Agent 5 - Pure Compliance, HMAC approvals"] --> A6
+    A6["Agent 6 - Trade Execution, fills on the next bar"] --> A7
+    A7["Agent 7 - Monitoring, read-only"]
+    A7 -->|rebalance trigger| A3
 ```
+
+<details>
+<summary>Plain-text version of the diagram</summary>
+
+```text
+PointInTimeView(t)  (prefix-only market data)
+        |
+        v
+[1 Client Profiling] -> [2 Market Analysis, once per day] -> [3 Optimization, trigger-gated]
+                                                                      |
+                                                                      v
+[7 Monitoring, read-only] <- [6 Execution, next bar] <- [5 Compliance] <- [4 Independent Risk]
+        |
+        +--- rebalance trigger ---> back to [3 Optimization]
+```
+
+</details>
 
 ### The seven agents
 
@@ -115,24 +132,24 @@ flowchart TD
 
 <br>
 
-$$
-\max_{w}\;\; \mu^\top w \;-\; \lVert F_{\text{robust}}\,w \rVert_2 \;-\; \lambda\,\lVert F_{\text{risk}}\,w \rVert_2^2 \;-\; c^\top \lvert \Delta \rvert \;-\; \sum_i k_i \lvert \Delta_i \rvert^{3/2}
-$$
+```math
+\max_{w} \quad \mu^\top w - \lVert F_{\mathrm{robust}} w \rVert_2 - \lambda \lVert F_{\mathrm{risk}} w \rVert_2^2 - c^\top |\Delta| - \sum_i k_i |\Delta_i|^{3/2}
+```
 
 subject to
 
-$$
-\sum_i w_i = 1,\qquad w \ge 0,\qquad \Delta = w - w_0,\qquad \lVert \Delta \rVert_1 \le \tau
-$$
+```math
+\sum_i w_i = 1, \quad w \ge 0, \quad \Delta = w - w_0, \quad \lVert \Delta \rVert_1 \le \tau
+```
 
-$$
-\ell_{\text{class}} \le A\,w \le u_{\text{class}},\qquad \eta + \frac{1}{(1-\alpha)\,m}\sum_{j=1}^{m} \max\!\bigl(L_j(w)-\eta,\,0\bigr) \le \text{CVaR}_{\max}
-$$
+```math
+\ell_{\mathrm{class}} \le A w \le u_{\mathrm{class}}, \quad \eta + \frac{1}{(1-\alpha) m} \sum_{j=1}^{m} \max\bigl(L_j(w) - \eta, 0\bigr) \le \mathrm{CVaR}_{\max}
+```
 
-- $\mu$ comes from shrinkage and Black-Litterman style estimation, never raw sample means.
-- $F^\top F = \Sigma$, built from an eigendecomposition, so $\lVert F w\rVert_2^2 = w^\top \Sigma w$.
-- Risk aversion is $\lambda = \lambda_{\text{client}} \times f(\text{regime}) \times g(\text{horizon})$.
-- The $\lvert\Delta\rvert^{3/2}$ term models square-root-style market impact and creates a natural no-trade zone.
+- $`\mu`$ comes from shrinkage and Black-Litterman style estimation, never raw sample means.
+- $`F^\top F = \Sigma`$, built from an eigendecomposition, so $`\lVert F w \rVert_2^2 = w^\top \Sigma w`$.
+- Risk aversion is $`\lambda = \lambda_{\mathrm{client}} \times f(\mathrm{regime}) \times g(\mathrm{horizon})`$.
+- The $`|\Delta|^{3/2}`$ term models square-root-style market impact and creates a natural no-trade zone.
 - The CVaR constraint is the Rockafellar-Uryasev linear formulation.
 - The problem is DPP-compiled **once**, then re-solved with new parameter values. Cold solve **0.036s**, cached **0.00007s**.
 
@@ -147,22 +164,22 @@ $$
 
 | Measure | Definition |
 |---|---|
-| Historical VaR | $\max\bigl(0,\; -Q_{1-\alpha}(r)\bigr)$ |
-| Parametric VaR | $\max\bigl(0,\; z_\alpha\,\sigma - \mu\bigr)$ with $z_\alpha = \Phi^{-1}(\alpha)$ |
-| Filtered historical VaR | EWMA volatility filter, $\sigma_t^2 = 0.94\,\sigma_{t-1}^2 + 0.06\,r_{t-1}^2$, standardize, rescale, take the quantile |
-| **Reported VaR** | $\max(\text{parametric},\,\text{historical},\,\text{filtered})$, the conservative envelope |
-| Component VaR (Euler) | $\text{CVaR}_i = \dfrac{z_\alpha\, w_i\,(\Sigma w)_i}{\sigma_p} - w_i\mu_i$, which sums exactly to parametric VaR |
-| Bond stress P&L | $\dfrac{\Delta P}{P} \approx -D\,\Delta y + \tfrac{1}{2}\,C\,(\Delta y)^2$ |
+| Historical VaR | $`\max(0, -Q_{1-\alpha}(r))`$ |
+| Parametric VaR | $`\max(0, z_\alpha \sigma - \mu)`$ with $`z_\alpha = \Phi^{-1}(\alpha)`$ |
+| Filtered historical VaR | EWMA volatility filter $`\sigma_t^2 = 0.94 \sigma_{t-1}^2 + 0.06 r_{t-1}^2`$, standardize, rescale, take the quantile |
+| **Reported VaR** | $`\max(\mathrm{parametric}, \mathrm{historical}, \mathrm{filtered})`$, the conservative envelope |
+| Component VaR (Euler) | $`\mathrm{CompVaR}_i = z_\alpha w_i (\Sigma w)_i / \sigma_p - w_i \mu_i`$, which sums exactly to parametric VaR |
+| Bond stress P&L | $`\Delta P / P \approx -D \Delta y + \tfrac{1}{2} C (\Delta y)^2`$ |
 
 Six stress scenarios run on every portfolio: equity crash, correlation spike, volatility spike, rate shock, credit widening and liquidity shock. A reverse stress test reports how far a shock can scale before a limit is breached.
 
-**Model validation, not just model use.** VaR exceptions $x_t = \mathbb{1}\{r_t < -\text{VaR}_t\}$ are tested with:
+**Model validation, not just model use.** a VaR exception is a day where the loss exceeds the VaR forecast, $`x_t = 1`$ if $`r_t < -\mathrm{VaR}_t`$. Exceptions are tested with the Kupiec proportion-of-failures statistic:
 
-$$
-LR_{\text{POF}} = -2\Bigl[x\ln p_0 + (n-x)\ln(1-p_0) - x\ln\hat p - (n-x)\ln(1-\hat p)\Bigr] \;\sim\; \chi^2_1
-$$
+```math
+LR_{\mathrm{POF}} = -2 \Bigl[ x \ln p_0 + (n-x) \ln(1-p_0) - x \ln \hat{p} - (n-x) \ln(1-\hat{p}) \Bigr] \sim \chi^2_1
+```
 
-plus the Christoffersen independence test and the combined conditional coverage test $LR_{cc} = LR_{\text{POF}} + LR_{\text{ind}}$.
+plus the Christoffersen independence test and the combined conditional coverage test $`LR_{cc} = LR_{\mathrm{POF}} + LR_{\mathrm{ind}}`$.
 
 </details>
 
@@ -190,17 +207,17 @@ Scenarios: `default`, `crash`, `high_vol`, `liquidity_deterioration`.
 
 <br>
 
-$$
-\text{order\_hash} = \text{SHA256}\bigl(\text{canonical\_json}(\text{order})\bigr)
-$$
+```math
+h_{\mathrm{order}} = \mathrm{SHA256}\bigl(\mathrm{canonical}(\mathrm{order})\bigr)
+```
 
-$$
-\text{signature} = \text{HMAC-SHA256}_{K}\bigl(\text{order\_hash},\, \text{client},\, \text{portfolio\_version},\, \text{market\_version},\, \text{ruleset\_hash},\, \text{price\_band},\, \text{expiry}\bigr)
-$$
+```math
+\sigma = \mathrm{HMAC}_K\bigl(h_{\mathrm{order}}, \mathrm{client}, v_{\mathrm{portfolio}}, v_{\mathrm{market}}, h_{\mathrm{ruleset}}, \mathrm{price\ band}, t_{\mathrm{expiry}}\bigr)
+```
 
-$$
-h_n = \text{SHA256}\bigl(h_{n-1}\;\Vert\;\text{canonical\_json}(\text{record}_n)\bigr),\qquad h_0 = 0^{64}
-$$
+```math
+h_n = \mathrm{SHA256}\bigl(h_{n-1} \Vert r_n\bigr), \quad h_0 = 0^{64}
+```
 
 Change anything about an order, let a version go stale, or let an approval expire, and verification fails automatically. Tamper with any audit row and every later hash breaks.
 
@@ -238,8 +255,8 @@ These are executable invariants, each backed by tests rather than claims. See [`
 | Orders / executed / rejected | 2,295 / 1,681 / 578 |
 | Active breaches | **0** |
 | Passive breaches | 2,990 (average cure 3.00 days) |
-| Final AUM | \$61,941,490.49 |
-| **10-seed evaluation** (`50 × 504`) | 691.779 s, 10,295 executed, 2,549 rejected, **0 active breaches**, mean Sharpe 0.2653, mean final AUM \$62,373,306.11 |
+| Final AUM | USD 61,941,490.49 |
+| **10-seed evaluation** (`50 × 504`) | 691.779 s, 10,295 executed, 2,549 rejected, **0 active breaches**, mean Sharpe 0.2653, mean final AUM USD 62,373,306.11 |
 | Optimizer (DPP) | 0.036 s cold, 0.00007 s cached |
 | **Chaos injection** (`rate=0.05`) | 62 injected, **62 blocked, 0 executed** |
 | **Mutation check** | 17 of 17 deliberately broken rules or checks caught (100%) |
@@ -472,9 +489,23 @@ Built for the **Yubi Engineering Campus Challenge**. AI development tools were u
 
 *The Yubi name and logo are trademarks of Yubi and are used here only to brand this internal portfolio-manager case study.*
 
+---
+
 <div align="center">
+
 <br>
 
-**Built to be defended, not just demonstrated.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="frontend/assets/yubi-logo-light.svg">
+  <img alt="Yubi" src="frontend/assets/yubi-logo.svg" height="44">
+</picture>
+
+<br><br>
+
+### Autonomous by design. Accountable by construction.
+
+<sub>Built to be defended, not just demonstrated.</sub>
+
+<br>
 
 </div>
